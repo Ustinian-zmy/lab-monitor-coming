@@ -1,0 +1,15 @@
+# 运行时生成的文件
+snapshots/
+monitoring.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 配置中的敏感信息（如果你不想公开 Server酱 Key，取消下面的注释）
+# config.py
+
+# IDE
+.vscode/
+.idea/

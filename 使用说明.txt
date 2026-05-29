@@ -1,0 +1,64 @@
+========================================
+    实验室视觉监测系统 - 使用说明
+========================================
+
+一、准备工作
+----------
+
+1. 在旧手机上安装 "IP Webcam" app
+   - Google Play 搜索 "IP Webcam"（开发者 Pavel Khlebovich）
+   - 或者在豌豆荚、应用宝等国内商店搜索
+
+2. 手机和电脑连接同一个 WiFi
+
+3. 注册 Server酱（微信通知服务）
+   - 浏览器打开 https://sct.ftqq.com/
+   - 用微信扫码登录
+   - 复制页面上显示的 SendKey
+   - 在微信中关注 "方糖" 公众号（接收通知用）
+
+
+二、配置
+-------
+
+用记事本打开 config.py，修改以下内容：
+
+1. CAMERA_URL
+   - 先在手机上打开 IP Webcam app
+   - 点击底部的 "启动服务器"
+   - 屏幕上方会显示地址，例如 http://192.168.1.105:8080
+   - 把地址改成 http://你的地址:8080/video
+
+2. SERVERCHAN_KEY
+   - 把刚才复制的 SendKey 填进去
+
+3. 其他参数可以先用默认值
+
+
+三、运行
+-------
+
+1. 在旧手机上打开 IP Webcam，点 "启动服务器"
+
+2. 在电脑上打开命令行（cmd 或 PowerShell），执行：
+   cd D:\监测
+   pip install -r requirements.txt
+   python main.py
+
+3. 程序会自动在 8:00-10:00 之间运行监控
+   其他时间会自动等待
+
+4. 要停止监控，按 Ctrl+C
+
+
+四、注意事项
+----------
+
+- 手机要接充电器，避免没电
+- 手机放在固定位置，不要晃动
+- 如果误报太多，可以调大 config.py 里的：
+  - MOTION_THRESHOLD（调到 80 或更高）
+  - AREA_RATIO_THRESHOLD（调到 0.01）
+  - CONSECUTIVE_FRAMES（调到 10）
+- 检测截图保存在 snapshots 文件夹里
+- 运行日志保存在 monitoring.log 里
